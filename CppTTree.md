@@ -13,6 +13,11 @@ For more general details on how to use ROOT with Python, see the documentation f
 ```C++
 auto root_file = new TFile("pi0_455GeV_01_recon.root"); 
 root_file->ls();    // See what is in the root file.
+auto t = root_file->Get<TTree>("MiniDST");  // Get the TTree from the file. Note you must specify type.
+t->Print();                     // Print a long list of all the available data in the TTree. Output not shown.
+auto leaves = t->GetListOfLeaves();            // A Python way to get the list of leaves (data) in the tree.
+for(auto l: *leaves) cout << l->GetName() << endl;  // Print the list of leaves. Similar: for(auto l: *leaves) l->Print();               
+t->Draw("ecal_cluster_energy"); // Create a histogram of the ECal cluster energy and draw it.
 ```
 Output:
 ```
@@ -21,13 +26,7 @@ TFile**		pi0_455GeV_01_recon.root
   KEY: TTree	MiniDST;10	HPS mini-DST [current cycle]
   KEY: TTree	MiniDST;9	HPS mini-DST [backup cycle]
 ```
-```C++
-auto t = root_file->Get<TTree>("MiniDST");  // Get the TTree from the file. Note you must specify type.
-t->Print();                     // Print a long list of all the available data in the TTree. Output not shown.
-auto leaves = t->GetListOfLeaves();            // A Python way to get the list of leaves (data) in the tree.
-for(auto l: *leaves) cout << l->GetName() << endl;  // Print the list of leaves. Similar: for(auto l: *leaves) l->Print();               
-t->Draw("ecal_cluster_energy"); # Create a histogram of the ECal cluster energy and draw it.
-```
+![Ecal Energy example histogram](https://raw.githubusercontent.com/wiki/JeffersonLab/hps-analysis/master/images/EcalEnergy.pdf )
 
 If you want to just "click around" a bit and see what values various items in the tree take, you can simply accomplish this with:
 ```C++
