@@ -46,3 +46,44 @@ t.GetEntry(1)               # Get the 1 entry from the tree.
 print_mc_particle_tree()
 #
 ```
+
+The output of the above code is shown here:
+```
+   0  pdg: 2212  E:  1.084855 
+  10  pdg:  111  E:  0.247149 
+              | 
+        7  pdg:   22  E:  0.109102 
+       14  pdg:   22  E:  0.138047 
+                   | 
+             5  pdg:  -11  E:  0.029779 
+                        | 
+                 22  pdg:   22  E:  0.018695 
+             8  pdg:   11  E:  0.108267 
+                        | 
+                  2  pdg:   22  E:  0.020494 
+                  4  pdg:   22  E:  0.014840 
+                 11  pdg:   22  E:  0.004657 
+                 13  pdg:   22  E:  0.016435 
+                 18  pdg:   22  E:  0.019782 
+  12  pdg:   11  E:  4.155678 
+              | 
+        9  pdg:   22  E:  0.000000 
+                   | 
+             1  pdg:  -11  E:  0.000511 
+                        | 
+                 21  pdg:   22  E:  0.001406 
+                             | 
+                      15  pdg:   11  E:  0.001660 
+       17  pdg:   22  E:  0.000000 
+                   | 
+             3  pdg:   11  E:  0.000511 
+                        | 
+                 19  pdg:   22  E:  0.000000 
+                             | 
+                      20  pdg:   11  E:  0.000511 
+                                  | 
+                            6  pdg:   22  E:  0.002974 
+                                       | 
+                                16  pdg:   11  E:  0.002130 
+```
+
