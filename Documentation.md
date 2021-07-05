@@ -6,14 +6,14 @@ The following chapters in this Wiki discuss the different ways of doing analysis
 
 ## Using C++ and/or the ROOT command line:
 The following chapters show how you can analyze the data in the ROOT files with C++, in order of sophistication:
-### Using TTree directly. (TTree->Draw()).
-### Using the TTree in a code loop.
-### Using RDataFrame
+### 1. Using TTree directly. (TTree->Draw()).
+### 2. Using the TTree in a code loop.
+### 3. Using RDataFrame
 
 ## Using Python and PyROOT and/or the ipython command line:
 The following chapters show how you can analyze the data in the ROOT files with Python. Note that 
 when you do ROOT analysis using Python you can often not completely forgo any C++ knowledge. Some specific operation will still require bits of C++ code. In order of code sophistication:
-### Using TTree directly with TTree.Draw().
-### Using the TTree in a code loop.
-### Using RDataFrame
+### 1. Using TTree directly with TTree.Draw().
+### 2. Using the TTree in a code loop.
+### 3. Using RDataFrame
 
