@@ -6,7 +6,7 @@ The following chapters in this Wiki discuss the different ways of doing analysis
 
 ## Using C++ and/or the ROOT command line:
 The following chapters show how you can analyze the data in the ROOT files with C++, in order of sophistication:
-### 1. Using TTree directly. (TTree->Draw()).
+### 1. [[Using TTree directly|C++ TTree]]. (TTree->Draw()).
 ### 2. Using the TTree in a code loop.
 ### 3. Using RDataFrame
 
