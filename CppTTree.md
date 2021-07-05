@@ -26,7 +26,7 @@ TFile**		pi0_455GeV_01_recon.root
   KEY: TTree	MiniDST;10	HPS mini-DST [current cycle]
   KEY: TTree	MiniDST;9	HPS mini-DST [backup cycle]
 ```
-![Ecal Energy example histogram](https://raw.githubusercontent.com/wiki/JeffersonLab/hps-analysis/master/images/EcalEnergy.pdf )
+![Ecal Energy example histogram](https://raw.githubusercontent.com/wiki/JeffersonLab/hps-analysis/master/images/EcalEnergy.png )
 
 If you want to just "click around" a bit and see what values various items in the tree take, you can simply accomplish this with:
 ```C++
