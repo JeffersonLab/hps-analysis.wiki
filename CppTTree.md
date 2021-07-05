@@ -33,6 +33,10 @@ If you want to just "click around" a bit and see what values various items in th
 auto root_file = new TFile("pi0_455GeV_01_recon.root"); 
 new TTreeViewer("MiniDST")
 ```
+
+![TTreeViewer example](https://raw.githubusercontent.com/wiki/JeffersonLab/hps-analysis/images/TTreeViewer.png)
+
+
 Basically, everything you can do with TTree in C++ you can also do in Python. See more in [[Python TTree|PythonTTree]].
 
 More details of using Draw are found in [ROOT TTree Manual](https://root.cern/manual/trees/) and the tutorials for trees: [Tree Tutorials](https://root.cern/doc/master/group__tutorial__tree.html)
