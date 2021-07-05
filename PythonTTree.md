@@ -30,5 +30,8 @@ t.Draw("ecal_cluster_energy") # Create a histogram of the ECal cluster energy.
 R.c1.Update()                 # This is needed in iPython to get the actual histogram drawn to the screen.
 ```
 
+Basically, everything you can do with TTree in C++ you can also do in Python. See more in [[C++ TTree|CppTTree]].
+
 More details of using Draw are found in [ROOT TTree Manual](https://root.cern/manual/trees/) and the tutorials for trees: [Tree Tutorials](https://root.cern/doc/master/group__tutorial__tree.html)
+
 
