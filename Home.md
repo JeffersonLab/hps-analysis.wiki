@@ -17,17 +17,13 @@ Required Components:
     recommend using 6.25, or the master branch from git.
     * You need to compile ROOT with the C++17 option: -Dcxx17=ON
 * LCIO
-    * Since we are converting LCIO to ROOT we need to be able to read the LCIO. 
+    * If you want to cover the LCIO files to ROOT you will need to be able to read the LCIO files. For this you need the LCIO code. 
     * The original repository of LCIO is at their GitHub repository: [LCIO](https://github.com/iLCSoft/LCIO.git) and
     contains detailed the installation instructions. Unfortunately, as of August 2020, the master and v02-14-x versions 
-    of LCIO have very serious memory leaks for simple event loops, making this branch of the code useless. 
-    * HPS has been using the older v02.07.05 version of LCIO, because that one is still Java compatible. For this code, 
-    you need a c++17 capable version of LCIO. You can find Omar's version 2.7.5 of LCIO
-    which is made c++17 compatible: [Omar's LCIO](https://github.com/LDMX-Software/lcio).
-    A fork of that version is also MacOS compatible, and _attempts_ to clean _all_ the issues with c++17 compilation
-    is also available at [Maurik's LCIO](https://github.com/mholtrop/LCIO.git). You should use the default branch:
-    v02-07-05-cxx17.
-    
+    of LCIO have very serious memory leaks for simple event loops, making this branch of the code useless. In addition, there are inconsistencies between the Java and C++ versions of the code. 
+    * HPS has been using the older v02.07.05 version of LCIO, because that one is still Java compatible. 
+    * For the code, in this repo you need a c++17 capable version of LCIO. A break-away fork of the LCIO code is put in a sub-directory of the MiniDst directory. So, if you need LCIO to ROOT conversion, first go there and build and install LCIO, see below.
+
 #### Pre-requisite: ROOT
 You will need a function version of ROOT, preferably version 6.22 or later. You can find installation instruction on the 
 [ROOT Website](https://root.cern/install/)
@@ -36,40 +32,48 @@ After installation, make sure you have executed the ROOT startup script before c
 source <path-to-root>/bin/thisroot.sh
 ```
 
-#### Pre-requisite: Building LCIO
-This code is _not_ standalone. You will first need to install a copy of [LCIO](https://github.com/iLCSoft/LCIO). With HPS we do not use the master branch, instead we use a modified V2.07.05 version, which you can install with the instructions below. First go to a directory where below which you want to build this code, and then execute:
-```bash
-git clone https://github.com/JeffersonLab/hps-lcio.git
-cd hps-lcio
-mkdir build
-cd build
-cmake -DCMAKE_INSTALL_PREFIX=/data/HPS ..
-make
-make install
-```
+#### Getting the sources
 
-Note that you need to adjust the `/data/HPS` path to your own installation loation.
-
-#### Building MiniDST:
-Again, go to a location below which you want to build this code, and execute the commands below:
+Go to a location below which you want to build this code, (for instance your home directory), and execute the commands below:
 ```bash
 git clone https://github.com/JeffersonLab/hps-analysis.git
 cd hps-analysis
+```
+
+#### Building LCIO
+If you want to *create* the root files, you need the "make_mini_dst" program, which requires LCIO. If you just want to use existing ROOT files, you can skip this step.
+
+You can build a C++17 compatible version of LCIO from the MiniDst/lcio subdirectory:
+```bash
+cd MiniDst/lcio
 mkdir build
 cd build
-cmake -DCMAKE_INSTALL_PREFIX=/tmp -DLCIO_DIR=/location/of/lcio/installation ..
+cmake -DCMAKE_INSTALL_PREFIX=<install dir> ..
 make
 make install
 ```
 
-Note that you need to adjust the `/tmp` path to your own installation location and `/location/of/lcio/installation` to the location where LCIO was installed in the previous step. That second argument is not needed if the CMAKE_INSTALL_PREFIX is the same in both steps.
+Note that you need to set the <install dir> path to your own installation location, which could just be ${HOME}
 
+#### Building MiniDST:
+Go to the location of the hps_analysis directory, and execute the commands below:
+
+```bash
+mkdir build
+cd build
+cmake -DCMAKE_INSTALL_PREFIX=<install dir> ..
+make
+make install
+```
+
+Note: if you did not install LCIO in the same location as you want these libraries, then you need to add 
+"-DLCIO_DIR=/location/of/lcio/installation"
 
 ### At JLAB
 
 At JLab, there is a 9.2.0 version of gcc available using "module", however there is no pre-installed ROOT 
-version that is C++17 compatible. This situation is currently resolved by building a "master" version (6.23.99) 
-of ROOT with 9.2.0 and C++17 compatibility. To use this:
+version that is C++17 compatible. This situation is currently resolved by building a "master" version 
+of ROOT with 9.2.0 and C++17 compatibility. I did this already. To use it you can do this:
 
 ```bash
 module use /group/clas12/packages/local/etc/modulefiles
