@@ -9,6 +9,8 @@ For more general details on how to use ROOT with Python, see the documentation f
 
 ## A Quick Example
 
+Also, see Python notebook in [Examples](https://github.com/JeffersonLab/hps-analysis/tree/master/MiniDst/Examples) 
+
 In this example we open an HPS Monte Carlo output file, examine what is in it, explore the data in some of the events, and then make a histogram of some quantities in the file using a loop. It is a bit involved, but hopefully the comment explain sufficiently what is going on. I am committing the iPython prompts and code output responses so you can copy paste easily.
 
 ```Python
